@@ -28,6 +28,9 @@
       tailwind.config = {
         theme: {
           extend: {
+            fontFamily: {
+              sans: ["Allo", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "system-ui", "sans-serif", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji"]
+            },
             colors: {
               navy: "#0B1F3A",
               orange: "#F97316",
@@ -43,6 +46,15 @@
       };
     </script>
     <style>
+      /* Allo typeface (github.com/joshpuckett/allo, OFL 1.1) — Latin only; Japanese falls back to system fonts. */
+      @font-face {
+        font-family: "Allo";
+        src: url("/assets/fonts/AlloVariable.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+
       body {
         margin: 0;
       }
