@@ -211,6 +211,9 @@
         animation: marquee-scroll 28s linear infinite;
       }
       .marquee:hover .marquee-track { animation-play-state: paused; }
+      .marquee-track > span { flex: none; }
+      .marquee-track button { flex: none; }
+      .marquee-track img { display: block; max-width: none; }
       @keyframes marquee-scroll { to { transform: translateX(-50%); } }
       .hero-shape { position: absolute; pointer-events: none; will-change: transform; }
       .scroll-cue {
