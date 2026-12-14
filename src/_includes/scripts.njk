@@ -304,4 +304,53 @@
     }
     if (loader) loader.style.display = "none";
   }
+
+  /* ─── DISCOGRAPHY POPUP ─── */
+  (function setupDiscPopup() {
+    const popup = document.getElementById("disc-popup");
+    if (!popup) return;
+    const img = document.getElementById("disc-popup-image");
+    const title = document.getElementById("disc-popup-title");
+    const date = document.getElementById("disc-popup-date");
+    const links = document.getElementById("disc-popup-links");
+    const services = [
+      ["apple", "Apple Music", "bg-blue-500/10 text-blue-700 hover:bg-blue-500/20"],
+      ["spotify", "Spotify", "bg-green-500/10 text-green-700 hover:bg-green-500/20"],
+      ["bandcamp", "Bandcamp", "bg-purple-500/10 text-purple-700 hover:bg-purple-500/20"],
+      ["youtube", "YouTube Music", "bg-red-500/10 text-red-700 hover:bg-red-500/20"],
+      ["void", "void series", "bg-navy text-white hover:opacity-85"],
+      ["info", "Release details", "bg-slate-100 text-navy hover:bg-slate-200"]
+    ];
+    function open(btn) {
+      title.textContent = btn.dataset.title || "";
+      date.textContent = btn.dataset.date || "";
+      date.style.display = btn.dataset.date ? "" : "none";
+      if (btn.dataset.image) { img.src = btn.dataset.image; img.alt = btn.dataset.title || ""; img.parentElement.style.display = ""; }
+      else { img.removeAttribute("src"); img.parentElement.style.display = "none"; }
+      links.innerHTML = "";
+      services.forEach(([key, label, cls]) => {
+        const href = btn.dataset[key];
+        if (!href) return;
+        const a = document.createElement("a");
+        a.href = href;
+        if (!href.startsWith("/")) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+        a.className = "flex items-center justify-between rounded-full px-5 py-3 text-sm font-semibold " + cls;
+        a.innerHTML = "<span>" + label + "</span><span aria-hidden=\"true\">↗</span>";
+        links.appendChild(a);
+      });
+      popup.classList.remove("hidden");
+      popup.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      document.getElementById("disc-popup-close").focus();
+    }
+    function close() {
+      popup.classList.add("hidden");
+      popup.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+    document.querySelectorAll(".disc-open").forEach((btn) => btn.addEventListener("click", () => open(btn)));
+    document.getElementById("disc-popup-close").addEventListener("click", close);
+    document.getElementById("disc-popup-backdrop").addEventListener("click", close);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !popup.classList.contains("hidden")) close(); });
+  })();
 </script>

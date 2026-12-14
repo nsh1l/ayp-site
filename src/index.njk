@@ -287,16 +287,18 @@ permalink: /
       <div class="grid gap-1 grid-cols-2 md:grid-cols-3" data-animate="staggerChildren" data-stagger="80" data-delay="200">
         {% for release in on_am %}
           <div class="disc-card rounded-2xl overflow-hidden border border-slate-100 bg-white shadow-soft" data-animate-child>
-            {% if release.image %}
-              <div class="aspect-square overflow-hidden bg-slate-100">
-                <img src="{{ release.image }}" alt="{{ release.title }}" loading="lazy"
-                     class="h-full w-full object-cover" />
-              </div>
-            {% else %}
-              <div class="aspect-square bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center p-4">
-                <p class="text-sm font-semibold text-slate-600 text-center">{{ release.title }}</p>
-              </div>
-            {% endif %}
+            <button type="button" class="disc-open block w-full cursor-pointer text-left" data-title="{{ release.title }}" data-date="{{ release.date or '' }}" data-image="{{ release.image or '' }}" data-apple="{{ release.apple_music or '' }}" data-spotify="{{ release.spotify or '' }}" data-bandcamp="{{ release.bandcamp or '' }}" data-youtube="{{ release.youtube_music or '' }}" data-void="{{ release.void_series or '' }}" data-info="{{ release.release_page or '' }}" aria-label="{{ release.title }} の配信リンクを開く">
+              {% if release.image %}
+                <div class="aspect-square overflow-hidden bg-slate-100">
+                  <img src="{{ release.image }}" alt="{{ release.title }}" loading="lazy"
+                       class="h-full w-full object-cover" />
+                </div>
+              {% else %}
+                <div class="aspect-square bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center p-4">
+                  <p class="text-sm font-semibold text-slate-600 text-center">{{ release.title }}</p>
+                </div>
+              {% endif %}
+            </button>
             <div class="p-1 flex justify-center gap-2">
               {% if release.bandcamp %}
                 <a href="{{ release.bandcamp }}" target="_blank" rel="noopener noreferrer"
@@ -354,16 +356,18 @@ permalink: /
             <div class="mt-6 grid gap-1 grid-cols-2 md:grid-cols-3">
               {% for release in off_am %}
                 <div class="disc-card rounded-2xl overflow-hidden border border-slate-100 bg-white shadow-soft" data-animate-child>
-                  {% if release.image %}
-                    <div class="aspect-square overflow-hidden bg-slate-100">
-                      <img src="{{ release.image }}" alt="{{ release.title }}" loading="lazy"
-                           class="h-full w-full object-cover" />
-                    </div>
-                  {% else %}
-                    <div class="aspect-square bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center p-4">
-                      <p class="text-sm font-semibold text-slate-600 text-center">{{ release.title }}</p>
-                    </div>
-                  {% endif %}
+                  <button type="button" class="disc-open block w-full cursor-pointer text-left" data-title="{{ release.title }}" data-date="{{ release.date or '' }}" data-image="{{ release.image or '' }}" data-apple="{{ release.apple_music or '' }}" data-spotify="{{ release.spotify or '' }}" data-bandcamp="{{ release.bandcamp or '' }}" data-youtube="{{ release.youtube_music or '' }}" data-void="{{ release.void_series or '' }}" data-info="{{ release.release_page or '' }}" aria-label="{{ release.title }} の配信リンクを開く">
+                    {% if release.image %}
+                      <div class="aspect-square overflow-hidden bg-slate-100">
+                        <img src="{{ release.image }}" alt="{{ release.title }}" loading="lazy"
+                             class="h-full w-full object-cover" />
+                      </div>
+                    {% else %}
+                      <div class="aspect-square bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center p-4">
+                        <p class="text-sm font-semibold text-slate-600 text-center">{{ release.title }}</p>
+                      </div>
+                    {% endif %}
+                  </button>
                   <div class="p-3 flex justify-center gap-2">
                     {% if release.bandcamp %}
                       <a href="{{ release.bandcamp }}" target="_blank" rel="noopener noreferrer"
@@ -440,4 +444,22 @@ permalink: /
       </a>
     </div>
   </section>
+
+  <!-- Discography popup -->
+  <div id="disc-popup" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="disc-popup-title">
+    <div id="disc-popup-backdrop" class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-sm overflow-hidden rounded-3xl bg-white shadow-2xl">
+      <button type="button" id="disc-popup-close" class="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-slate-950/50 text-white hover:bg-slate-950/70" aria-label="閉じる">
+        <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z"/></svg>
+      </button>
+      <div class="aspect-square bg-slate-100">
+        <img id="disc-popup-image" src="" alt="" class="h-full w-full object-cover" />
+      </div>
+      <div class="p-5">
+        <h3 id="disc-popup-title" class="text-lg font-bold text-navy"></h3>
+        <p id="disc-popup-date" class="mt-1 text-sm text-slate-500"></p>
+        <div id="disc-popup-links" class="mt-4 flex flex-col gap-2"></div>
+      </div>
+    </div>
+  </div>
 </main>
