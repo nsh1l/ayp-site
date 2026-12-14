@@ -309,6 +309,9 @@
   (function setupDiscPopup() {
     const popup = document.getElementById("disc-popup");
     if (!popup) return;
+    // #page-content has a transform (entrance animation), which would make
+    // position:fixed relative to it instead of the viewport.
+    document.body.appendChild(popup);
     const img = document.getElementById("disc-popup-image");
     const title = document.getElementById("disc-popup-title");
     const date = document.getElementById("disc-popup-date");
