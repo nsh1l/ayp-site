@@ -10,6 +10,10 @@ permalink: /
     <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-navy via-navy/80 to-white/90"></div>
     <div aria-hidden="true" class="hero-orb absolute -top-24 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-orange/20 blur-3xl"></div>
     <div aria-hidden="true" class="hero-orb absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-orange/5 blur-3xl"></div>
+    <div aria-hidden="true" class="hero-shape hero-shape-1 left-[8%] top-[18%] h-16 w-16 rounded-2xl border-2 border-orange/40"></div>
+    <div aria-hidden="true" class="hero-shape hero-shape-2 right-[10%] top-[24%] h-10 w-10 rounded-full border-2 border-white/30"></div>
+    <div aria-hidden="true" class="hero-shape hero-shape-3 left-[14%] bottom-[20%] h-8 w-8 rotate-45 bg-orange/30"></div>
+    <div aria-hidden="true" class="hero-shape hero-shape-4 right-[16%] bottom-[28%] text-4xl font-bold text-white/15 select-none">+</div>
 
     <div class="relative mx-auto max-w-6xl px-4 py-20 text-center">
       <span class="hero-dot inline-block h-2 w-2 rounded-full bg-orange mb-6" aria-hidden="true"></span>
@@ -18,6 +22,11 @@ permalink: /
         <span class="hero-line inline-block">YESTERDAY</span><br />
         <span class="hero-line inline-block">PARTY</span>
       </h1>
+      <button type="button" class="disc-open hero-jacket group relative mx-auto mt-10 block w-44 cursor-pointer sm:w-52" data-title="Internet Tape: 3 (Disconnected)" data-date="2026-12-07" data-image="/assets/artwork/internet-tape-3.jpg" data-apple="https://music.apple.com/jp/album/internet-tape-3-disconnected/6844088258" data-spotify="" data-bandcamp="https://so1loh.bandcamp.com/album/internet-tape-3-disconnected" data-youtube="https://music.youtube.com/channel/UCWp-2236lvtwG-FjrSi9TOQ" data-void="" data-info="" aria-label="Internet Tape: 3 (Disconnected) の配信リンクを開く">
+        <span class="hero-jacket-pulse absolute inset-0 rounded-3xl bg-orange/40" aria-hidden="true"></span>
+        <img src="/assets/artwork/internet-tape-3.jpg" alt="Internet Tape: 3 (Disconnected)" class="relative aspect-square w-full rounded-3xl object-cover shadow-2xl transition-transform duration-500 group-hover:scale-105" />
+        <span class="relative mt-3 block text-xs font-semibold tracking-widest text-white/80">LATEST RELEASE</span>
+      </button>
       <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
         <a href="#development" class="hero-btn inline-flex items-center justify-center rounded-full border border-white/40 bg-white/10 px-8 py-3 text-sm font-semibold text-white hover:bg-white/20">
           Development
@@ -30,6 +39,7 @@ permalink: /
         </a>
       </div>
     </div>
+    <div class="scroll-cue" aria-hidden="true">SCROLL</div>
   </section>
 
   <!-- Development -->
@@ -281,6 +291,21 @@ permalink: /
       <div class="text-center mb-12" data-animate="fadeUp">
         <span class="inline-block h-2 w-2 rounded-full bg-green-500 mb-4" aria-hidden="true"></span>
         <h2 class="text-3xl sm:text-4xl font-bold text-navy">Discography</h2>
+      </div>
+
+      <!-- Jacket gallery -->
+      <div class="marquee mb-10 rounded-3xl bg-slate-50 py-4" aria-label="ジャケットギャラリー">
+        <div class="marquee-track" style="animation-duration:55s">
+          {% for pass in [1, 2] %}
+            <span class="inline-flex gap-4 pr-4">
+              {% for release in discography.releases %}{% if release.image %}
+                <button type="button" class="disc-open shrink-0 cursor-pointer" data-title="{{ release.title }}" data-date="{{ release.date or '' }}" data-image="{{ release.image }}" data-apple="{{ release.apple_music or '' }}" data-spotify="{{ release.spotify or '' }}" data-bandcamp="{{ release.bandcamp or '' }}" data-youtube="{{ release.youtube_music or '' }}" data-void="{{ release.void_series or '' }}" data-info="{{ release.release_page or '' }}" aria-label="{{ release.title }} の配信リンクを開く">
+                  <img src="{{ release.image }}" alt="{{ release.title }}" loading="lazy" class="h-28 w-28 rounded-2xl object-cover shadow-soft transition-transform duration-500 hover:scale-105 sm:h-36 sm:w-36" />
+                </button>
+              {% endif %}{% endfor %}
+            </span>
+          {% endfor %}
+        </div>
       </div>
 
       <!-- Main grid -->

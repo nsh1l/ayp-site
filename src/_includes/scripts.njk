@@ -356,4 +356,132 @@
     document.getElementById("disc-popup-backdrop").addEventListener("click", close);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !popup.classList.contains("hidden")) close(); });
   })();
+
+  /* ─── LIVELY CORPORATE MOTION ─── */
+  (function livelyMotion() {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+
+    // Scroll progress + back-to-top
+    const progress = document.getElementById("scroll-progress");
+    const toTop = document.createElement("button");
+    toTop.id = "back-to-top";
+    toTop.type = "button";
+    toTop.setAttribute("aria-label", "トップへ戻る");
+    toTop.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 3a.75.75 0 01.53.22l5 5a.75.75 0 11-1.06 1.06L10 4.81 5.53 9.28a.75.75 0 11-1.06-1.06l5-5A.75.75 0 0110 3z" clip-rule="evenodd"/></svg>';
+    toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }));
+    document.body.appendChild(toTop);
+    let ticking = false;
+    function onScroll() {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (progress) progress.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+      toTop.classList.toggle("show", scrollY > 600);
+      ticking = false;
+    }
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
+
+    if (reduced) {
+      document.querySelectorAll("[data-count]").forEach((el) => { el.textContent = el.dataset.count; });
+      return;
+    }
+
+    // Hero shapes float + mouse parallax
+    if (window.anime) {
+      document.querySelectorAll(".hero-shape").forEach((el, i) => {
+        anime({
+          targets: el,
+          translateY: [0, i % 2 ? 18 : -18],
+          rotate: i === 2 ? [45, 75] : [0, i % 2 ? -12 : 12],
+          duration: 3200 + i * 700,
+          direction: "alternate",
+          easing: "easeInOutSine",
+          loop: true
+        });
+      });
+    }
+    if (finePointer) {
+      const hero = document.querySelector("main section");
+      const shapes = document.querySelectorAll(".hero-shape, .hero-orb");
+      if (hero && shapes.length) {
+        hero.addEventListener("mousemove", (e) => {
+          const x = (e.clientX / innerWidth - 0.5), y = (e.clientY / innerHeight - 0.5);
+          shapes.forEach((el, i) => {
+            const depth = 10 + i * 8;
+            el.style.translate = (x * depth) + "px " + (y * depth) + "px";
+          });
+        });
+      }
+      // Magnetic hero buttons
+      document.querySelectorAll(".hero-btn").forEach((btn) => {
+        btn.addEventListener("mousemove", (e) => {
+          const r = btn.getBoundingClientRect();
+          btn.style.translate = ((e.clientX - r.left - r.width / 2) * 0.18) + "px " + ((e.clientY - r.top - r.height / 2) * 0.28) + "px";
+        });
+        btn.addEventListener("mouseleave", () => { btn.style.translate = "0 0"; });
+      });
+      // 3D tilt on cards
+      document.querySelectorAll(".disc-card, #development article, #websites article").forEach((card) => {
+        card.classList.add("tilt");
+        card.addEventListener("mousemove", (e) => {
+          const r = card.getBoundingClientRect();
+          const rx = ((e.clientY - r.top) / r.height - 0.5) * -7;
+          const ry = ((e.clientX - r.left) / r.width - 0.5) * 7;
+          card.style.transform = "perspective(800px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) translateY(-4px)";
+        });
+        card.addEventListener("mouseleave", () => { card.style.transform = ""; });
+      });
+    }
+
+    // Cursor ripples + wave sway in the hero (B案: 海)
+    if (finePointer) {
+      const heroSec = document.querySelector("main section");
+      const waves = document.querySelectorAll(".wave");
+      let lastRipple = 0;
+      if (heroSec) {
+        heroSec.addEventListener("mousemove", (e) => {
+          const r = heroSec.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          waves.forEach((w, i) => { w.style.translate = (x * (14 + i * 10)) + "px 0"; });
+          const now = performance.now();
+          if (now - lastRipple > 140) {
+            lastRipple = now;
+            const rip = document.createElement("span");
+            rip.className = "cursor-ripple";
+            rip.style.left = (e.clientX - r.left) + "px";
+            rip.style.top = (e.clientY - r.top) + "px";
+            heroSec.appendChild(rip);
+            setTimeout(() => rip.remove(), 1150);
+          }
+        });
+      }
+    }
+
+    // Eyebrow lines beside section headings
+    document.querySelectorAll("section h2").forEach((h) => {
+      const line = document.createElement("span");
+      line.className = "section-eyebrow-line";
+      line.setAttribute("aria-hidden", "true");
+      h.prepend(line, document.createTextNode(" "));
+    });
+
+    // Count-up stats + eyebrow lines when in view
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-inview");
+        entry.target.querySelectorAll("[data-count]").forEach((el) => {
+          const target = Number(el.dataset.count);
+          const start = performance.now(), dur = 1400;
+          (function tick(now) {
+            const t = Math.min((now - start) / dur, 1);
+            el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
+            if (t < 1) requestAnimationFrame(tick);
+          })(start);
+        });
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.35 });
+    document.querySelectorAll("section").forEach((sec) => io.observe(sec));
+  })();
 </script>
