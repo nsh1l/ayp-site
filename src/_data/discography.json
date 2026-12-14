@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "title": "Internet Tape: 3 (Disconnected)",
+      "date": "2026-12-07",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f3/70/0a/f3700a5c-8de9-60a9-25e6-1b947d005b53/artwork.jpg/600x600bb.jpg",
+      "bandcamp": null,
+      "apple_music": "https://music.apple.com/jp/album/internet-tape-3-disconnected/6844088258",
+      "spotify": null,
+      "youtube_music": "https://music.youtube.com/channel/UCWp-2236lvtwG-FjrSi9TOQ"
+    },
+    {
       "title": "void 3",
       "date": "2026-08-01",
       "image": "/assets/artwork/void-3.jpg",
