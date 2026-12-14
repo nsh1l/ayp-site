@@ -341,7 +341,7 @@
       popup.classList.remove("hidden");
       popup.classList.add("flex");
       document.body.style.overflow = "hidden";
-      document.getElementById("disc-popup-close").focus();
+      document.getElementById("disc-popup-close").focus({ preventScroll: true });
     }
     function close() {
       popup.classList.add("hidden");
