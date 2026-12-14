@@ -4,7 +4,7 @@
       "title": "Internet Tape: 3 (Disconnected)",
       "date": "2026-12-07",
       "image": "/assets/artwork/internet-tape-3.jpg",
-      "bandcamp": null,
+      "bandcamp": "https://so1loh.bandcamp.com/album/internet-tape-3-disconnected",
       "apple_music": "https://music.apple.com/jp/album/internet-tape-3-disconnected/6844088258",
       "spotify": null,
       "youtube_music": "https://music.youtube.com/channel/UCWp-2236lvtwG-FjrSi9TOQ"
@@ -135,9 +135,9 @@
     {
       "title": "What's future?",
       "date": "2019-03-07",
-      "image": null,
-      "bandcamp": null,
-      "apple_music": "https://music.apple.com/jp/album/whats-future/6793753341",
+      "image": "/assets/artwork/whats-future.jpg",
+      "bandcamp": "https://so1loh.bandcamp.com/album/whats-future",
+      "apple_music": null,
       "spotify": null,
       "youtube_music": "https://music.youtube.com/channel/UCWp-2236lvtwG-FjrSi9TOQ"
     },
