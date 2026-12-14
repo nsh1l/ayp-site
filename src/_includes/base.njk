@@ -228,7 +228,7 @@
       }
       @keyframes cue-drop { 0%{transform:scaleY(0)} 45%{transform:scaleY(1)} 100%{transform:scaleY(0); transform-origin:bottom} }
       .tilt { transform-style: preserve-3d; will-change: transform; }
-      .disc-open img { transition: transform .6s cubic-bezier(.22,1,.36,1); }
+      .disc-open img { transition: transform 1.1s cubic-bezier(.22,1,.36,1); }
       .disc-card:hover .disc-open img { transform: scale(1.07); }
       .section-eyebrow-line {
         display: inline-block; height: 2px; width: 0; vertical-align: middle;
@@ -269,6 +269,17 @@
       @keyframes ripple-expand { from{width:8px;height:8px;opacity:.9} to{width:150px;height:150px;opacity:0} }
       @media (prefers-reduced-motion: reduce) {
         .hero-jacket, .hero-jacket-pulse, .disc-card .disc-open { animation: none !important; }
+      }
+
+      /* Slow, relaxed hover motion */
+      .disc-card, #development article, #websites article, #works article {
+        transition: transform .9s cubic-bezier(.22,1,.36,1), box-shadow .9s ease;
+      }
+      .hero-btn { transition: translate .7s cubic-bezier(.22,1,.36,1), background-color .7s ease, opacity .7s ease; }
+      .marquee-track img { transition: transform 1s cubic-bezier(.22,1,.36,1); }
+      a { transition: color .6s ease, background-color .6s ease, opacity .6s ease; }
+      @media (prefers-reduced-motion: reduce) {
+        .disc-card, #development article, #websites article, #works article, .hero-btn, .marquee-track img, a { transition: none; }
       }
     </style>
   </head>
